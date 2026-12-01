@@ -1,0 +1,39 @@
+# Keil MDK 编译产物与本地调试状态
+firmware/project/Objects/
+firmware/project/Listings/
+firmware/project/RTE/
+*.uvguix.*
+*.uvoptx
+*.axf
+*.hex
+*.bin
+*.o
+*.d
+*.crf
+*.map
+*.lst
+*.lnp
+*.htm
+*.dep
+*.iex
+*.tra
+*.__i
+!EventRecorderStub.scvd
+
+# EIDE / VSCode 编译缓存与工程副本
+eide/
+.cmsis/
+.eide/
+*.code-workspace
+
+# GUI Guider PC 模拟器与临时生成缓存
+ui/SmartHome_UI/lvgl-simulator/
+ui/SmartHome_UI/temp/
+ui/SmartHome_UI/build/
+
+# 编辑器与操作系统临时文件
+.vscode/
+Thumbs.db
+.DS_Store
+*.bak
+*.tmp
