@@ -15,6 +15,7 @@
 
 ## 目录
 
+- [实机运行与界面展示](#实机运行与界面展示)
 - [系统整体架构](#系统整体架构)
 - [核心技术亮点](#核心技术亮点)
 - [FreeRTOS 多任务与 IPC 调度设计](#freertos-多任务与-ipc-调度设计)
@@ -24,6 +25,26 @@
 - [仓库目录结构与编译说明](#仓库目录结构与编译说明)
 - [安全配置说明](#安全配置说明)
 - [关联开源项目](#关联开源项目)
+
+---
+
+## 实机运行与界面展示
+
+### 1. NXP GUI Guider 界面设计（`SmartHome_UI`）
+
+<p align="center">
+  <img src="docs/images/01_gui_guider_ui_design.png" width="760" alt="NXP GUI Guider SmartHome_UI 界面设计">
+</p>
+
+- **设计看点**：基于 NXP GUI Guider 构建 `320×240` 横屏主视图 `screen`，顶部状态栏（`cont_1`）呈现日期时间与 Wi-Fi 连接状态；中部四卡片分别承载 **温湿度**、**烟雾值及动态进度条**、**BH1750 / 光敏 ADC 双路光照** 与 **系统运行时长 + 天气预报**；底部配置 `灯光`（`switch_light1`）与 `夜灯`（`switch_nightlight`）开关，与硬件端及 OneNET 云端状态双向同步。
+
+### 2. STM32 硬件台架与 LVGL 真机运行实拍
+
+<p align="center">
+  <img src="docs/images/02_hardware_demo_running.jpg" width="520" alt="STM32F103ZET6 硬件台架与 LVGL 真机运行实拍">
+</p>
+
+- **实测看点**：STM32F103ZET6 开发板通过 FSMC 16 位并口实机渲染 `320×240` LVGL 界面，顶部显示 `WiFi: 已连接` 与实时时钟，现场读取温湿度 **`26.7 °C / 49 %`**、烟雾数值 **`191`**、光敏辅助 **`ADC 3694`**；在 **`0.0 lx`** 低光照（`< 20.0 lx`）条件下自动触发左侧蓝色夜灯 LED 联动点亮。台架同步可见板载 **ESP8266** Wi-Fi 模组、**MQ-2 烟雾传感器**、**继电器** 与外接 **GY-30（BH1750）** 数字光照模块。
 
 ---
 
@@ -140,6 +161,10 @@ flowchart LR
 
 ```text
 STM32-FreeRTOS-LVGL-SmartEnv/
+├── docs/
+│   └── images/                          # 项目界面设计与实机运行截图
+│       ├── 01_gui_guider_ui_design.png  # NXP GUI Guider 界面设计图
+│       └── 02_hardware_demo_running.jpg # STM32 硬件台架与 LVGL 真机运行实拍
 ├── firmware/
 │   ├── project/
 │   │   ├── Demo.uvprojx                 # Keil uVision5 工程（开箱即编译，195项引用已校验）
